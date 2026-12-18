@@ -7,7 +7,7 @@ const About = () => {
 				<br />
 				<div className="container">
 					<p className="text">
-						I complete AI training tasks for Handshake AI and DataAnnotation.
+						I complete AI training tasks that involve evaluating coding agents.
                         <br /><br />
                         In 2025 I was a Software Engineer developing React projects for Foster Parent College at Northwest Media Inc. in Eugene, Oregon.
                         <br /><br />
