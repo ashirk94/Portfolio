@@ -23,7 +23,7 @@ export const profile: Profile = {
 		},
 		{
 			heading: "Building",
-			text: "I build full-stack projects with TypeScript, React, Node.js and C#, and I'm currently building with AI tools. In 2025 I was also a React developer at Northwest Media, making interactive exercises for Foster Parent College."
+			text: "I build full-stack projects with TypeScript, React, Node.js and C#, have done machine learning coursework in Python, and I'm currently building with AI tools. In 2025 I was also a React developer at Northwest Media, making interactive exercises for Foster Parent College."
 		},
 		{
 			heading: "AI training",

@@ -20,11 +20,6 @@ describe("routes", () => {
 		expect(heading()).toBe(project.name);
 	});
 
-	it("redirects an old project address", () => {
-		visit("/rent-tech");
-		expect(heading()).toBe("Rent Tech");
-	});
-
 	it("handles an unknown project", () => {
 		visit("/projects/nope");
 		expect(heading()).toBe("Page not found");

@@ -105,7 +105,7 @@ export const projects: Project[] = [
 		planet: { x: 17, y: 62, size: 40, kind: "gas", hue: 95 },
 		name: "Produce Shop",
 		summary: "A React shop for selling produce, with authentication.",
-		tech: ["React"],
+		tech: ["JavaScript", "React", "Firebase"],
 		highlights: [],
 		featured: false,
 		repoUrl: github("produce-shop"),
@@ -117,12 +117,38 @@ export const projects: Project[] = [
 		planet: { x: 90, y: 80, size: 40, kind: "lava", hue: 12 },
 		name: "MyGameList",
 		summary: "A full-stack app for sharing cover art and details about favorite video games.",
-		tech: ["JavaScript"],
+		tech: ["JavaScript", "Node.js", "Express", "MongoDB"],
 		highlights: [],
 		featured: false,
 		repoUrl: github("MyGameList"),
 		videoId: "tUUEKhYIz3I",
 		image: myGameList
+	},
+	{
+		slug: "bitewise",
+		planet: { x: 49, y: 15, size: 56, kind: "gas", hue: 42 },
+		name: "BiteWise",
+		summary: "A food image classifier I built as my part of a team visual computing project at Portland State.",
+		tech: ["Python", "PyTorch"],
+		highlights: [
+			"Fine-tuned an EfficientNet-B0 model on eight food categories from the Food-101 dataset",
+			"88% accuracy on a test set of 160 images"
+		],
+		featured: true,
+		repoUrl: github("BiteWise")
+	},
+	{
+		slug: "customer-clustering",
+		planet: { x: 87, y: 20, size: 52, kind: "ice", hue: 272 },
+		name: "Customer Clustering",
+		summary: "Groups wholesale customers by their spending, in a data clustering project at Portland State.",
+		tech: ["Python", "scikit-learn"],
+		highlights: [
+			"Implemented k-means and compared random with k-means++ starting points",
+			"Compared it with hierarchical clustering using silhouette scores and PCA plots"
+		],
+		featured: true,
+		repoUrl: github("wholesale_customer_clustering")
 	}
 ];
 

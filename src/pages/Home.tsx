@@ -8,7 +8,7 @@ import { profile } from "../data/profile";
 import { projects, type Project } from "../data/projects";
 
 /** Skills offered as constellation filters. */
-const skills = ["TypeScript", "React", "Node.js", "MongoDB", "C#"];
+const skills = ["TypeScript", "JavaScript", "React", "Node.js", "Express", "MongoDB", "C#", "ASP.NET Core", "Python", "PyTorch"];
 const FLIGHT_MS = 450;
 
 const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
