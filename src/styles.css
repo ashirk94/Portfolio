@@ -1,10 +1,91 @@
-/* Consolidated CSS - Import all style modules */
-@import './styles/fonts.css';
-@import './styles/global.css';
-@import './styles/loader.css';
-@import './styles/navigation.css';
-@import './styles/home.css';
-@import './styles/about.css';
-@import './styles/portfolio.css';
-@import './styles/contact.css';
-@import './styles/responsive.css';
+/* Deliberately plain: the real design comes next. */
+:root {
+	color-scheme: dark;
+	font: 1rem/1.6 system-ui, sans-serif;
+	background: #151515;
+	color: #eee;
+}
+
+body {
+	max-width: 60rem;
+	margin: 0 auto;
+	padding: 1rem;
+}
+
+a {
+	color: #8ab4ff;
+}
+
+nav,
+footer,
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.25rem;
+}
+
+nav a.active {
+	color: inherit;
+}
+
+footer {
+	margin-top: 3rem;
+}
+
+img,
+iframe {
+	max-width: 100%;
+}
+
+iframe {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border: 0;
+}
+
+.intro img {
+	width: 12rem;
+	border-radius: 1rem;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+	gap: 1rem;
+}
+
+.card {
+	border: 1px solid #444;
+	border-radius: 0.5rem;
+	padding: 0 1rem;
+}
+
+.tech {
+	color: #aaa;
+	font-size: 0.875rem;
+}
+
+form {
+	display: grid;
+	gap: 1rem;
+	max-width: 32rem;
+}
+
+label {
+	display: grid;
+}
+
+input,
+textarea,
+button {
+	font: inherit;
+	padding: 0.5rem;
+}
+
+.error {
+	color: #ff8a80;
+}
+
+.success {
+	color: #81c784;
+}
