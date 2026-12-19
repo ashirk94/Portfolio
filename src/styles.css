@@ -227,6 +227,10 @@ nav .profile-links svg {
 	font-size: 0.85rem;
 }
 
+.hero .looking {
+	font-weight: 600;
+}
+
 .hero .stack {
 	margin: 0.5rem 0 0;
 }

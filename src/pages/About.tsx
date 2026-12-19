@@ -12,7 +12,7 @@ export default function About() {
 				</div>
 			))}
 			<h2>Get in touch</h2>
-			<p>Message me on LinkedIn, or see what I'm building on GitHub.</p>
+			<p>{profile.lookingFor} Message me on LinkedIn, or see what I'm building on GitHub.</p>
 			<ProfileLinks />
 		</section>
 	);

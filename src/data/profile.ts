@@ -3,6 +3,8 @@ export interface Profile {
 	title: string;
 	location: string;
 	summary: string;
+	/** What visitors are invited to get in touch about. */
+	lookingFor: string;
 	/** Short highlights shown under the introduction. */
 	badges: string[];
 	about: { heading: string; text: string }[];
@@ -15,6 +17,7 @@ export const profile: Profile = {
 	title: "Software Engineer & AI Trainer",
 	location: "Eugene, Oregon",
 	summary: "I have a computer science degree, build full-stack projects with AI tools, and help train coding agents.",
+	lookingFor: "Open to software roles and interesting collaborations.",
 	badges: ["B.S. Computer Science", "Building with AI tools", "AI training"],
 	about: [
 		{

@@ -44,6 +44,7 @@ export default function Home() {
 						{profile.title} · {profile.location}
 					</p>
 					<p>{profile.summary}</p>
+					<p className="looking">{profile.lookingFor}</p>
 					<ul className="stack">
 						{profile.badges.map((badge) => (
 							<li key={badge}>{badge}</li>
