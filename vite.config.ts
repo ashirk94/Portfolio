@@ -5,5 +5,5 @@ export default defineConfig({
 	plugins: [react()],
 	// Same output folder Create React App used, so hosting settings still match.
 	build: { outDir: "build" },
-	test: { environment: "jsdom" }
+	test: { environment: "jsdom", setupFiles: "src/test/setup.ts" }
 });

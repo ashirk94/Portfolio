@@ -4,16 +4,30 @@ import produceShop from "../assets/images/produceshop.webp";
 import rentTech from "../assets/images/renttech.webp";
 import scandinavianFood from "../assets/images/scandinavianfood.webp";
 
+export type Rgb = [number, number, number];
+
+export interface Planet {
+	/** Position on the galaxy map, as a percentage of its width and height. */
+	x: number;
+	y: number;
+	/** Diameter in pixels. */
+	size: number;
+	kind: "terran" | "gas" | "rocky" | "ice" | "lava";
+	hue: number;
+	ringed?: boolean;
+	/** Dark, middle and light RGB colours, to match a project's own branding (gas planets). */
+	palette?: [Rgb, Rgb, Rgb];
+}
+
 export interface Project {
 	slug: string;
 	name: string;
 	summary: string;
+	planet: Planet;
 	tech: string[];
 	highlights: string[];
 	featured: boolean;
 	repoUrl?: string;
-	/** Any other link worth showing, such as a landed patch. */
-	link?: { label: string; url: string };
 	demoUrl?: string;
 	/** YouTube video id. */
 	videoId?: string;
@@ -25,6 +39,7 @@ const github = (repo: string) => `https://github.com/ashirk94/${repo}`;
 export const projects: Project[] = [
 	{
 		slug: "bloom",
+		planet: { x: 30, y: 30, size: 120, kind: "terran", hue: 205 },
 		name: "Bloom",
 		summary: "A social app that helps people make friends nearby, matched on what they care about most.",
 		tech: ["TypeScript", "React", "Node.js", "Express", "MongoDB", "Socket.IO", "Playwright"],
@@ -40,6 +55,7 @@ export const projects: Project[] = [
 	},
 	{
 		slug: "gamerchat",
+		planet: { x: 66, y: 27, size: 90, kind: "gas", hue: 14, ringed: true, palette: [[18, 20, 28], [220, 38, 38], [249, 115, 22]] },
 		name: "GamerChat",
 		summary: "A real-time chat app for gamers, created with Joseph Gafron.",
 		tech: ["TypeScript", "React", "Node.js", "Express", "Socket.IO", "MongoDB"],
@@ -51,19 +67,8 @@ export const projects: Project[] = [
 		repoUrl: github("GamerChat")
 	},
 	{
-		slug: "firefox",
-		name: "Firefox contribution",
-		summary: "A patch landed in Firefox that shows each window's device pixel ratio on the about:support page.",
-		tech: ["JavaScript", "Mozilla"],
-		highlights: ["Reviewed and landed for Bug 890531"],
-		featured: true,
-		link: {
-			label: "Landed patch",
-			url: "https://hg.mozilla.org/integration/autoland/rev/79123d1214a030372ad4ea8e33cc12c6ba881413"
-		}
-	},
-	{
 		slug: "scandinavian-food",
+		planet: { x: 77, y: 62, size: 74, kind: "ice", hue: 200 },
 		name: "Scandinavian Food",
 		summary: "A site about Scandinavian food with a forum, a quiz and member accounts, first built in college and since modernized.",
 		tech: ["C#", ".NET 10", "ASP.NET Core", "SQLite"],
@@ -75,6 +80,7 @@ export const projects: Project[] = [
 	},
 	{
 		slug: "groundwork",
+		planet: { x: 47, y: 72, size: 64, kind: "rocky", hue: 28 },
 		name: "Groundwork",
 		summary: "Tracks the work behind a software job search and presents it as a portfolio.",
 		tech: ["TypeScript", "React", "Express", "Zod"],
@@ -83,15 +89,8 @@ export const projects: Project[] = [
 		repoUrl: github("Groundwork")
 	},
 	{
-		slug: "bikeped-portal",
-		name: "BikePed Portal",
-		summary: "Portland State capstone: a team project managing pedestrian and bicycle traffic data for urban planners.",
-		tech: ["Python", "Django", "Celery", "PostgreSQL"],
-		highlights: ["Automated data processing with Celery"],
-		featured: true
-	},
-	{
 		slug: "rent-tech",
+		planet: { x: 10, y: 14, size: 40, kind: "rocky", hue: 215 },
 		name: "Rent Tech",
 		summary: "An ASP.NET Core rental site with accounts, admin roles and sandbox payments.",
 		tech: ["C#", "ASP.NET Core", "SQL Server"],
@@ -103,6 +102,7 @@ export const projects: Project[] = [
 	},
 	{
 		slug: "produce-shop",
+		planet: { x: 17, y: 62, size: 40, kind: "gas", hue: 95 },
 		name: "Produce Shop",
 		summary: "A React shop for selling produce, with authentication.",
 		tech: ["React"],
@@ -114,6 +114,7 @@ export const projects: Project[] = [
 	},
 	{
 		slug: "my-game-list",
+		planet: { x: 90, y: 80, size: 40, kind: "lava", hue: 12 },
 		name: "MyGameList",
 		summary: "A full-stack app for sharing cover art and details about favorite video games.",
 		tech: ["JavaScript"],

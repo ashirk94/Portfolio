@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "../App";
@@ -32,5 +32,24 @@ describe("routes", () => {
 
 	it("gives every project a unique slug", () => {
 		expect(new Set(projects.map((project) => project.slug)).size).toBe(projects.length);
+	});
+});
+
+describe("galaxy map", () => {
+	const planet = (name: RegExp) => screen.getByRole("button", { name });
+
+	it("dims projects that don't use the chosen skill", () => {
+		visit("/");
+		fireEvent.click(screen.getByRole("button", { name: "C#" }));
+		expect(planet(/Rent Tech/).className).not.toContain("dim");
+		expect(planet(/Bloom/).className).toContain("dim");
+	});
+
+	it("opens and closes a project briefing", async () => {
+		visit("/");
+		fireEvent.click(planet(/Bloom/));
+		expect(await screen.findByRole("dialog")).toBeTruthy();
+		fireEvent.click(screen.getByRole("button", { name: "Return to map" }));
+		expect(screen.queryByRole("dialog")).toBeNull();
 	});
 });

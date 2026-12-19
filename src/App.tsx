@@ -1,7 +1,6 @@
 import { Navigate, Route, Routes } from "react-router";
 import Layout from "./components/Layout";
 import About from "./pages/About";
-import Contact from "./pages/Contact";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import ProjectPage from "./pages/ProjectPage";
@@ -16,7 +15,7 @@ export default function App() {
 			<Route element={<Layout />}>
 				<Route index element={<Home />} />
 				<Route path="about" element={<About />} />
-				<Route path="contact" element={<Contact />} />
+				<Route path="contact" element={<Navigate to="/about" replace />} />
 				<Route path="projects" element={<Projects />} />
 				<Route path="projects/:slug" element={<ProjectPage />} />
 				<Route path="portfolio" element={<Navigate to="/projects" replace />} />

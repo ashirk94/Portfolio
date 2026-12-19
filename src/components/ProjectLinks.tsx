@@ -3,8 +3,7 @@ import type { Project } from "../data/projects";
 export default function ProjectLinks({ project }: { project: Project }) {
 	const links = [
 		project.demoUrl && { label: "Live demo", url: project.demoUrl },
-		project.repoUrl && { label: "GitHub", url: project.repoUrl },
-		project.link
+		project.repoUrl && { label: "GitHub", url: project.repoUrl }
 	].filter((link) => !!link);
 
 	return (
