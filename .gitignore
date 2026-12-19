@@ -128,3 +128,6 @@ yarn-error.log*
 
 # full-size photo originals
 src/assets/images/IMG_*
+
+# local Claude Code setup
+.claude/
